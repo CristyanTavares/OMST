@@ -548,16 +548,24 @@
     return baseUrl + separator + search.slice(1);
   }
 
+  let isRedirecting = false;
   function redirectToCheckout(url, planKey) {
-    trackPixel('InitiateCheckout', planKey);
-    window.location.href = buildCheckoutUrl(url);
+    if (!url || isRedirecting) return;
+    isRedirecting = true;
+    const finalUrl = buildCheckoutUrl(url);
+    const pixelFired = trackPixel('InitiateCheckout', planKey);
+    if (pixelFired) {
+      setTimeout(() => { window.location.href = finalUrl; }, 250);
+    } else {
+      window.location.href = finalUrl;
+    }
   }
 
   function trackPixel(eventName, planKey) {
-    if (!OFFER_CONFIG.metaPixelId || !window.fbq) return;
+    if (!OFFER_CONFIG.metaPixelId || typeof window.fbq !== 'function') return false;
     try {
       const plan = OFFER_CONFIG[planKey];
-      window.fbq('trackSingle', OFFER_CONFIG.metaPixelId, eventName, plan ? {
+      window.fbq('track', eventName, plan ? {
         currency: activePricing.currency,
         value: convertUsd(plan.price),
         content_name: plan.name,
@@ -565,7 +573,10 @@
         content_type: 'product',
         num_items: 1
       } : undefined);
-    } catch {}
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   initAutoCurrency();
