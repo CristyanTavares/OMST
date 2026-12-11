@@ -12,17 +12,17 @@
     basic: {
       name: 'Essential Edition — Visual Atlas of OMFS Vol. 1',
       price: 14.9,
-      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=wa7e55c8'
+      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=wa7e55c8&checkoutMode=10'
     },
     complete: {
       name: 'Complete Collection — Atlas Vol. 1 + 3 Companion Guides',
       price: 24.9,
-      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=nkblb0dj'
+      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=nkblb0dj&checkoutMode=10'
     },
     upgrade: {
       name: 'Complete Collection — Special Upgrade Offer',
       price: 19.9,
-      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=5kqt5uqg'
+      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=5kqt5uqg&checkoutMode=10'
     }
   };
 
