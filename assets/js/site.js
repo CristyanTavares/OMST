@@ -7,22 +7,22 @@
   const OFFER_CONFIG = {
     baseCurrency: 'USD',
     autoCurrencyByIp: true, // Detects visitor country via IP & converts USD using live FX rates (matches Hotmart auto-conversion)
-    metaPixelId: '', // e.g., '1633258031675738' (leave empty if unused)
+    metaPixelId: '1781760952930957',
     regularPriceUsd: 49.0,
     basic: {
       name: 'Essential Edition — Visual Atlas of OMFS Vol. 1',
-      price: 17.9,
-      checkoutUrl: '#checkout-essential' // Paste Essential plan checkout link here
+      price: 14.9,
+      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=wa7e55c8'
     },
     complete: {
       name: 'Complete Collection — Atlas Vol. 1 + 3 Companion Guides',
       price: 24.9,
-      checkoutUrl: '#checkout-complete' // Paste Complete Collection ($24.90) checkout link here
+      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=nkblb0dj'
     },
     upgrade: {
       name: 'Complete Collection — Special Upgrade Offer',
       price: 19.9,
-      checkoutUrl: '#checkout-upgrade' // Paste special popup ($19.90) checkout link here
+      checkoutUrl: 'https://pay.hotmart.com/Y108903735A?off=5kqt5uqg'
     }
   };
 
@@ -411,14 +411,14 @@
     if (upgradeDiffEl) upgradeDiffEl.textContent = `${meta.symbol}${popupDiff.toFixed(2)}`;
     if (upgradeTotalEl) upgradeTotalEl.textContent = `${meta.symbol}${upgradeConverted.toFixed(2)}`;
 
-    if (completeCta) completeCta.href = OFFER_CONFIG.complete.checkoutUrl;
-    if (basicCta) basicCta.href = OFFER_CONFIG.basic.checkoutUrl;
+    if (completeCta) completeCta.href = buildCheckoutUrl(OFFER_CONFIG.complete.checkoutUrl);
+    if (basicCta) basicCta.href = buildCheckoutUrl(OFFER_CONFIG.basic.checkoutUrl);
     if (upgradeAcceptBtn) {
-      upgradeAcceptBtn.href = OFFER_CONFIG.upgrade.checkoutUrl;
+      upgradeAcceptBtn.href = buildCheckoutUrl(OFFER_CONFIG.upgrade.checkoutUrl);
       upgradeAcceptBtn.textContent = `Yes, I want the Complete Collection for ${meta.symbol}${upgradeConverted.toFixed(2)} →`;
     }
     if (upgradeDeclineBtn) {
-      upgradeDeclineBtn.href = OFFER_CONFIG.basic.checkoutUrl;
+      upgradeDeclineBtn.href = buildCheckoutUrl(OFFER_CONFIG.basic.checkoutUrl);
       upgradeDeclineBtn.textContent = `No thanks, I’ll take only the Atlas for ${meta.symbol}${basicConverted.toFixed(2)}`;
     }
 
@@ -541,6 +541,18 @@
     }
   }
 
+  function buildCheckoutUrl(baseUrl) {
+    const search = window.location.search;
+    if (!search || search === '?') return baseUrl;
+    const separator = baseUrl.includes('?') ? '&' : '?';
+    return baseUrl + separator + search.slice(1);
+  }
+
+  function redirectToCheckout(url, planKey) {
+    trackPixel('InitiateCheckout', planKey);
+    window.location.href = buildCheckoutUrl(url);
+  }
+
   function trackPixel(eventName, planKey) {
     if (!OFFER_CONFIG.metaPixelId || !window.fbq) return;
     try {
@@ -578,18 +590,23 @@
     closeUpgrade.onclick = () => upgradeDialog.close();
   }
   if (completeCta) {
-    completeCta.addEventListener('click', () => trackPixel('InitiateCheckout', 'complete'));
+    completeCta.addEventListener('click', e => {
+      e.preventDefault();
+      redirectToCheckout(OFFER_CONFIG.complete.checkoutUrl, 'complete');
+    });
   }
   if (upgradeAcceptBtn) {
-    upgradeAcceptBtn.addEventListener('click', () => {
-      trackPixel('InitiateCheckout', 'upgrade');
+    upgradeAcceptBtn.addEventListener('click', e => {
+      e.preventDefault();
       upgradeDialog?.close();
+      redirectToCheckout(OFFER_CONFIG.upgrade.checkoutUrl, 'upgrade');
     });
   }
   if (upgradeDeclineBtn) {
-    upgradeDeclineBtn.addEventListener('click', () => {
-      trackPixel('InitiateCheckout', 'basic');
+    upgradeDeclineBtn.addEventListener('click', e => {
+      e.preventDefault();
       upgradeDialog?.close();
+      redirectToCheckout(OFFER_CONFIG.basic.checkoutUrl, 'basic');
     });
   }
 
