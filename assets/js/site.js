@@ -424,13 +424,13 @@
 
     const isBaseUsd = code === OFFER_CONFIG.baseCurrency;
     if (paymentNoteBasicEl) {
-      paymentNoteBasicEl.textContent = isBaseUsd
-        ? 'Lifetime access · Prices in USD (converted to local currency at checkout) · 7-day guarantee'
+      paymentNoteBasicEl.innerHTML = isBaseUsd
+        ? 'Lifetime access · <strong>Prices in USD (converted to local currency at checkout)</strong> · 7-day guarantee'
         : `Lifetime access · Estimated in ${code} (auto-converted at checkout) · 7-day guarantee`;
     }
     if (paymentNoteCompleteEl) {
-      paymentNoteCompleteEl.textContent = isBaseUsd
-        ? 'Instant download · Prices in USD (converted to local currency at checkout) · 7-day guarantee'
+      paymentNoteCompleteEl.innerHTML = isBaseUsd
+        ? 'Instant download · <strong>Prices in USD (converted to local currency at checkout)</strong> · 7-day guarantee'
         : `Instant download · Estimated in ${code} (auto-converted at checkout) · 7-day guarantee`;
     }
   }
