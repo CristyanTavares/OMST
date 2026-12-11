@@ -6,7 +6,7 @@
    */
   const OFFER_CONFIG = {
     baseCurrency: 'USD',
-    autoCurrencyByIp: true, // Detects visitor country via IP & converts USD using live FX rates (matches Hotmart auto-conversion)
+    autoCurrencyByIp: false, // Prices stay fixed in USD; Hotmart handles local currency conversion & taxes at checkout
     metaPixelId: '1781760952930957',
     regularPriceUsd: 49.0,
     basic: {
@@ -425,12 +425,12 @@
     const isBaseUsd = code === OFFER_CONFIG.baseCurrency;
     if (paymentNoteBasicEl) {
       paymentNoteBasicEl.textContent = isBaseUsd
-        ? 'Lifetime access · Prices in USD · 7-day guarantee'
+        ? 'Lifetime access · Prices in USD (converted to local currency at checkout) · 7-day guarantee'
         : `Lifetime access · Estimated in ${code} (auto-converted at checkout) · 7-day guarantee`;
     }
     if (paymentNoteCompleteEl) {
       paymentNoteCompleteEl.textContent = isBaseUsd
-        ? 'Instant download · Prices in USD · 7-day money-back guarantee'
+        ? 'Instant download · Prices in USD (converted to local currency at checkout) · 7-day guarantee'
         : `Instant download · Estimated in ${code} (auto-converted at checkout) · 7-day guarantee`;
     }
   }
@@ -541,17 +541,44 @@
     }
   }
 
+  const initialSearch = window.location.search;
+
   function buildCheckoutUrl(baseUrl) {
-    const search = window.location.search;
-    if (!search || search === '?') return baseUrl;
-    const separator = baseUrl.includes('?') ? '&' : '?';
-    return baseUrl + separator + search.slice(1);
+    const rawSearch = window.location.search || initialSearch;
+    if (!rawSearch || rawSearch === '?') return baseUrl;
+    try {
+      const dest = new URL(baseUrl, window.location.href);
+      const incoming = new URLSearchParams(rawSearch);
+      incoming.forEach((value, key) => {
+        if (!dest.searchParams.has(key)) {
+          dest.searchParams.set(key, value);
+        }
+      });
+      return dest.toString();
+    } catch {
+      const separator = baseUrl.includes('?') ? '&' : '?';
+      return baseUrl + separator + rawSearch.slice(1);
+    }
   }
 
   let isRedirecting = false;
+  let redirectResetTimer = null;
+
+  window.addEventListener('pageshow', () => {
+    isRedirecting = false;
+    if (redirectResetTimer) {
+      clearTimeout(redirectResetTimer);
+      redirectResetTimer = null;
+    }
+  });
+
   function redirectToCheckout(url, planKey) {
     if (!url || isRedirecting) return;
     isRedirecting = true;
+    redirectResetTimer = setTimeout(() => {
+      isRedirecting = false;
+      redirectResetTimer = null;
+    }, 1500);
     const finalUrl = buildCheckoutUrl(url);
     const pixelFired = trackPixel('InitiateCheckout', planKey);
     if (pixelFired) {
@@ -592,7 +619,7 @@
     basicCta.addEventListener('click', e => {
       if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
         e.preventDefault();
-        upgradeDialog.showModal();
+        if (!upgradeDialog.open) upgradeDialog.showModal();
         document.body.classList.add('modal-open');
       }
     });
@@ -602,12 +629,21 @@
   }
   if (completeCta) {
     completeCta.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        trackPixel('InitiateCheckout', 'complete');
+        return;
+      }
       e.preventDefault();
       redirectToCheckout(OFFER_CONFIG.complete.checkoutUrl, 'complete');
     });
   }
   if (upgradeAcceptBtn) {
     upgradeAcceptBtn.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        trackPixel('InitiateCheckout', 'upgrade');
+        upgradeDialog?.close();
+        return;
+      }
       e.preventDefault();
       upgradeDialog?.close();
       redirectToCheckout(OFFER_CONFIG.upgrade.checkoutUrl, 'upgrade');
@@ -615,6 +651,11 @@
   }
   if (upgradeDeclineBtn) {
     upgradeDeclineBtn.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        trackPixel('InitiateCheckout', 'basic');
+        upgradeDialog?.close();
+        return;
+      }
       e.preventDefault();
       upgradeDialog?.close();
       redirectToCheckout(OFFER_CONFIG.basic.checkoutUrl, 'basic');

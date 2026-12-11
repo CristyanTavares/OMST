@@ -1113,7 +1113,7 @@ p { line-height: 1.65; }
 }
 .ctbmf_audienceGrid > div {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
   border: 1px solid var(--line);
   background: #fff;
@@ -1121,6 +1121,11 @@ p { line-height: 1.65; }
   padding: 23px;
   font-size: 15.5px;
   line-height: 1.5;
+}
+.ctbmf_audienceGrid > div > p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
 }
 .ctbmf_audienceGrid span {
   display: flex;
