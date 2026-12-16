@@ -7,73 +7,87 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#1c0d10">
   <title>Thank you for your purchase! · Visual Atlas of OMFS | OdontoLibrary</title>
-  <meta name="description" content="Purchase confirmed. Check your email to access your Visual Atlas of OMFS and explore the full book collection at OdontoLibrary.">
+  <meta name="description" content="Purchase confirmed. Check your email to access your Visual Atlas of OMFS and explore the OdontoLibrary collection.">
   <meta property="og:site_name" content="OdontoLibrary">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/volume-2.css">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/simbolo.svg">
   <style>
+    .thanks p { padding-block: 12px; font-size: 15px; }
+    .thanks strong { font-size: 18px; }
     .message {
       display: block;
-      width: min(620px, calc(100% - 40px));
-      padding-block: clamp(44px, 7vh, 76px);
+      width: min(560px, calc(100% - 40px));
+      padding-block: clamp(20px, 3.6vh, 42px);
+    }
+    .message .icon.mail-icon {
+      margin: 0 auto 12px;
+      display: block;
+      width: 34px;
+      height: 34px;
+    }
+    .message h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.08;
+      margin: 0 0 14px;
+    }
+    .message p {
+      font-size: clamp(15px, 1.25vw, 16.5px);
+      line-height: 1.52;
+      margin: 0;
+    }
+    .library-mark {
+      margin-top: clamp(22px, 3.6vh, 34px);
+      padding-top: clamp(20px, 3.2vh, 30px);
+      border-top: 1px solid var(--rule);
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+    }
+    .library-mark p {
+      max-width: 440px;
+      font-size: clamp(14px, 1.15vw, 15.5px);
+      color: var(--text);
+      text-wrap: balance;
     }
     .brand-center {
       display: inline-flex;
-      justify-content: center;
-      margin-bottom: 30px;
-      transition: opacity .2s, transform .2s;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform .22s ease, opacity .22s ease, background .22s ease;
     }
-    .brand-center:hover { opacity: .88; transform: translateY(-1px); }
+    .brand-center:hover {
+      transform: translateY(-2px);
+      background: rgba(233, 191, 133, .07);
+    }
     .brand-center img {
       display: block;
-      width: clamp(200px, 34vw, 270px);
+      width: clamp(210px, 28vw, 276px);
       height: auto;
     }
-    .message .icon.mail-icon { margin: 0 auto 14px; display: block; width: 38px; height: 38px; }
-    .message h1 { margin-top: 0; }
-    .message p + p { margin-top: 12px; }
-    .library-invite {
-      margin-top: 34px;
-      padding: 28px 26px;
-      border-radius: 12px;
-      border: 1px solid var(--rule);
-      background: rgba(233, 191, 133, .055);
+    .brand-domain {
+      font-size: 12.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .88;
+      transition: opacity .2s;
     }
-    .library-invite h2 {
-      font-size: 20px;
-      font-weight: 750;
-      color: var(--paper);
-      margin: 0 0 8px;
-    }
-    .library-invite p {
-      font-size: 15.5px;
-      line-height: 1.55;
-      color: var(--text);
-      margin: 0 0 20px;
-    }
-    .library-invite .ctbmf_cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 54px;
-      padding: 0 26px;
-      font-size: 16px;
-      font-weight: 750;
-      text-decoration: none;
-      margin: 0;
-    }
-    .library-invite .ctbmf_cta .icon {
-      width: 19px;
-      height: 19px;
-      color: currentColor;
-      transition: transform .2s;
-    }
-    .library-invite .ctbmf_cta:hover .icon { transform: translateX(4px); }
-    @media (max-width: 560px) {
-      .library-invite { padding: 22px 18px; }
-      .library-invite .ctbmf_cta { width: 100%; font-size: 15px; padding-inline: 16px; }
+    .brand-center:hover .brand-domain { opacity: 1; }
+    footer ul { padding: 18px 0; }
+    @media (max-width: 780px) {
+      .thanks p { padding-block: 10px; font-size: 13.5px; }
+      .thanks strong { font-size: 16px; }
+      .message { padding-block: 20px; }
+      .message h1 { font-size: clamp(29px, 8.2vw, 38px); margin-bottom: 12px; }
+      .message p { font-size: 14.5px; }
+      .library-mark { margin-top: 20px; padding-top: 18px; gap: 12px; }
+      .brand-center img { width: clamp(190px, 56vw, 236px); }
+      footer ul { padding: 14px 0; }
     }
   </style>
   <script defer src="../assets/js/ctbmf-tracking.js"></script>
@@ -95,25 +109,19 @@
     </div>
 
     <section id="acesso" class="message" aria-labelledby="access-title">
-      <a class="brand-center" href="https://odontolibrary.com/?lang=en" aria-label="Visit the OdontoLibrary catalog">
-        <img src="../assets/brand/odontolibrary-branca.svg" alt="OdontoLibrary — Digital Library" width="942" height="180">
-      </a>
-
       <svg class="icon mail-icon" aria-hidden="true" viewBox="0 0 24 24">
         <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
       </svg>
       <h1 id="access-title">Enjoy studying <em>with your Visual Atlas!</em></h1>
-      <p>Look for the email from Hotmart in the inbox you used at checkout. Open the link inside the message to access your material.</p>
-      <p>If you don’t see it in your inbox, be sure to check your spam and promotions folders as well.</p>
+      <p>Look for the Hotmart email in the inbox you used at checkout to open your material — if you don’t see it right away, check your spam and promotions folders too.</p>
 
-      <aside class="library-invite" aria-labelledby="catalog-title">
-        <h2 id="catalog-title">Explore the full OdontoLibrary collection</h2>
-        <p>Beyond Oral &amp; Maxillofacial Surgery, we publish quick-reference visual atlases across Endodontics, Implant Prosthodontics, Pediatric Dentistry, and upcoming specialties.</p>
-        <a class="ctbmf_cta" href="https://odontolibrary.com/?lang=en">
-          <span>Browse our book collection</span>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      <div class="library-mark">
+        <p>Curious to explore the rest of our book collection? Our full visual library awaits behind the mark below.</p>
+        <a class="brand-center" href="https://odontolibrary.com/?lang=en" aria-label="Explore the OdontoLibrary book collection">
+          <img src="../assets/brand/odontolibrary-branca.svg" alt="OdontoLibrary — Digital Library" width="942" height="180">
+          <span class="brand-domain">odontolibrary.com</span>
         </a>
-      </aside>
+      </div>
     </section>
   </main>
 
