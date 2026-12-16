@@ -1,0 +1,311 @@
+body.trilogy {
+  --gold: #e5c17d;
+  --gold-line: rgba(229, 193, 125, .42);
+  --focus: #d4ae6a;
+  --paper: #f8f6f2;
+  --text: #d4d0c8;
+  --rule: rgba(255, 255, 255, .14);
+  background:
+    radial-gradient(ellipse 58% 64% at 88% 12%, rgba(255, 245, 224, .08) 0%, transparent 62%),
+    #060608;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+::selection { background: #e5c17d; color: #060608; }
+
+img.ctbmf_brand {
+  display: block;
+  width: clamp(168px, 20vw, 220px);
+  height: auto;
+  min-width: 0;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+header {
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  z-index: 2;
+}
+.masthead {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.confirmed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.confirmed-badge .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+  stroke-width: 1.65;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  flex: auto;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.trilogy-stage {
+  display: grid;
+  grid-template-areas: 'copy visual' 'offer visual';
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  column-gap: clamp(32px, 4.8vw, 72px);
+  align-items: center;
+  padding-block: clamp(32px, 5vh, 64px);
+}
+
+.trilogy-copy {
+  grid-area: copy;
+  align-self: end;
+}
+
+.trilogy-copy h1 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(38px, 4.2vw, 58px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.018em;
+  color: #ffffff;
+  margin: 0 0 24px;
+  text-wrap: normal;
+}
+.trilogy-copy h1 em {
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.volumes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: grid;
+  gap: 12px;
+}
+.volumes li {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  align-items: center;
+}
+.volumes strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-right: 16px;
+  white-space: nowrap;
+}
+.volumes span {
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.38;
+  color: var(--paper);
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, .26);
+}
+
+.trilogy-offer {
+  grid-area: offer;
+  align-self: start;
+}
+
+.trilogy-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 18px 0;
+  margin: 0;
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+}
+.trilogy-metrics li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 450;
+  color: var(--text);
+  padding-inline: 8px;
+}
+.trilogy-metrics li + li {
+  border-left: 1px solid rgba(255, 255, 255, .2);
+}
+.trilogy-metrics strong {
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  color: #ffffff;
+}
+
+.hotmart-funnel {
+  width: 100%;
+  margin-top: 24px;
+}
+.hotmart-funnel #hotmart-sales-funnel {
+  width: 100%;
+}
+
+.trilogy-visual {
+  grid-area: visual;
+  margin: 0;
+  position: relative;
+}
+.trilogy-visual a {
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+  border-radius: 10px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 96%, transparent 100%),
+                      linear-gradient(180deg, transparent 0%, #000 6%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 96%, transparent 100%),
+              linear-gradient(180deg, transparent 0%, #000 6%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
+.trilogy-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.trilogy-visual a:hover img {
+  transform: scale(1.015);
+}
+
+footer {
+  border-top: 1px solid var(--rule);
+  background: rgba(6, 6, 8, .72);
+}
+footer ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  padding: 22px 0;
+  margin-block: 0;
+}
+footer li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-inline: clamp(22px, 5vw, 76px);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+footer li + li { border-left: 1px solid var(--rule); }
+footer .icon { color: var(--gold); width: 19px; height: 19px; }
+
+/* Modal zoom */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  padding: 0;
+  border: 1px solid var(--gold-line);
+  max-height: 94dvh;
+  max-width: 95vw;
+  border-radius: 12px;
+  background: #0c0c0f;
+  color: var(--paper);
+}
+dialog::backdrop { background: rgba(4, 4, 6, .92); }
+#cover { cursor: zoom-out; }
+#cover img { display: block; width: min(93vw, 1152px); height: auto; }
+#cover button {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: rgba(6, 6, 8, .78);
+  color: var(--paper);
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 50%;
+  padding: 0;
+  font-size: 26px;
+  transition: background .2s, color .2s;
+}
+#cover button:hover { background: var(--gold); color: #060608; }
+
+@media (max-width: 960px) {
+  .trilogy-stage {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+  .volumes li { grid-template-columns: 110px minmax(0, 1fr); }
+  .volumes strong { font-size: 11.5px; padding-right: 12px; }
+  .volumes span { font-size: 14.5px; padding-left: 12px; }
+}
+
+@media (max-width: 780px) {
+  .masthead { min-height: 66px; }
+  .confirmed-badge { font-size: 13px; gap: 7px; }
+  .confirmed-badge .icon { width: 19px; height: 19px; }
+  .trilogy-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'visual' 'offer';
+    max-width: 520px;
+    padding: 26px 0 22px;
+  }
+  .trilogy-copy h1 {
+    font-size: clamp(34px, 9.6vw, 48px);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .volumes { margin-bottom: 18px; }
+  .volumes li { grid-template-columns: 108px minmax(0, 1fr); }
+  .volumes strong { font-size: 11px; padding-right: 11px; }
+  .volumes span { font-size: 14.5px; padding-left: 11px; }
+  .trilogy-visual { margin: 6px 0 22px; }
+  .trilogy-metrics { padding: 15px 0; }
+  .trilogy-metrics strong { font-size: 28px; }
+  .trilogy-metrics li { font-size: 12px; }
+  .hotmart-funnel { margin-top: 20px; }
+  footer ul { padding: 18px 0; }
+  footer li {
+    flex: 1;
+    padding: 0 4px;
+    flex-direction: column;
+    text-align: center;
+    gap: 7px;
+    font-size: 12px;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 390px) {
+  img.ctbmf_brand { width: 148px; }
+  .confirmed-badge { font-size: 12px; gap: 5px; }
+  .confirmed-badge .icon { width: 17px; height: 17px; }
+}
