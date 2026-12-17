@@ -23,7 +23,9 @@
   const nextOffer = document.getElementById('continue');
   if (nextOffer) {
     const target = location.protocol === 'file:' ? 'continue/index.html' : 'continue/';
-    nextOffer.href = new URL(target, currentDirUrl()).href;
+    const nextUrl = new URL(target, currentDirUrl());
+    nextUrl.search = window.location.search;
+    nextOffer.href = nextUrl.href;
   }
 
   const zoom = document.getElementById('zoom');
