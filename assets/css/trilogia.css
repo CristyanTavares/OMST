@@ -165,9 +165,28 @@ main {
   color: #ffffff;
 }
 
+.trilogy-price-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 10px;
+  margin: 22px 0 0;
+  font-size: 15px;
+  text-align: center;
+  color: var(--text);
+}
+.trilogy-price-note s { opacity: .68; white-space: nowrap; }
+.trilogy-price-note strong {
+  color: var(--gold);
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 760;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
 .hotmart-funnel {
   width: 100%;
-  margin-top: 24px;
+  margin-top: 14px;
 }
 .hotmart-funnel #hotmart-sales-funnel {
   width: 100%;
