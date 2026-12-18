@@ -406,7 +406,7 @@
     if (priceBasicEl) priceBasicEl.innerHTML = `<small>${meta.symbol}</small>${basicConverted.toFixed(2)}`;
     if (priceCompleteEl) priceCompleteEl.innerHTML = `<small>${meta.symbol}</small>${completeConverted.toFixed(2)}`;
     if (priceRegularEl) priceRegularEl.textContent = `${meta.symbol}${regularConverted.toFixed(2)}`;
-    if (sectionCompletePriceEl) sectionCompletePriceEl.textContent = `${meta.symbol}${completeConverted.toFixed(2)}`;
+    if (sectionCompletePriceEl) sectionCompletePriceEl.textContent = `${meta.symbol}${basicConverted.toFixed(2)}`;
     if (upgradePlanDiffEl) upgradePlanDiffEl.textContent = `${meta.symbol}${planDiff.toFixed(2)}`;
     if (upgradeDiffEl) upgradeDiffEl.textContent = `${meta.symbol}${popupDiff.toFixed(2)}`;
     if (upgradeTotalEl) upgradeTotalEl.textContent = `${meta.symbol}${upgradeConverted.toFixed(2)}`;
